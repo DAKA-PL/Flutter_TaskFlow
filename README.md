@@ -99,3 +99,13 @@ TaskFlow completa el ciclo de creación, edición y eliminación contra la API R
 * **Actualizar (`PATCH /todos/:id`):** Permite editar el título desde `TaskDetailScreen` mediante un diálogo validado y actualiza la interfaz tras recibir confirmación HTTP.
 * **Eliminar (`DELETE /todos/:id`):** Muestra un diálogo de confirmación (`AlertDialog`) antes de ejecutar la petición y eliminar el registro del listado.
 * **Persistencia simulada en JSONPlaceholder:** Aunque la API responde con éxito a las peticiones `POST`, `PATCH` y `DELETE`, **simula las escrituras** sin guardarlas de forma permanente. Al reiniciar la aplicación o volver a consultar `GET /todos`, el servidor devuelve su catálogo original.
+
+
+## Manejo de errores HTTP y recuperación
+
+TaskFlow traduce los fallos técnicos de red y de servidor mediante la excepción de dominio `TaskFailure` (`lib/core/task_failure.dart`) en `RemoteTaskRepository`, mostrando mensajes claros al usuario sin exponer trazas técnicas:
+
+* **Fallo de conexión:** Cuando no hay acceso a internet o se interrumpe la red, se muestra *"Revisa tu conexión a internet."* junto con el botón **Reintentar** para recuperar el listado.
+* **Tiempo de espera agotado (Timeout):** Si `Dio` supera el límite configurado (`connectionTimeout` o `receiveTimeout`), se informa *"El servidor tardó demasiado."*
+* **Errores del servidor (`4xx` / `5xx`):** Ante rutas inválidas o fallos remotos, se indica el código exacto recibido (por ejemplo, *"La API respondió con HTTP 404."*).
+* **Prevención de envíos duplicados:** `TasksViewModel` utiliza la bandera `isSaving` para deshabilitar los botones de guardado y eliminación mientras una petición está en curso.
