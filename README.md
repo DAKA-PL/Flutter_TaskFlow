@@ -109,3 +109,12 @@ TaskFlow traduce los fallos técnicos de red y de servidor mediante la excepció
 * **Tiempo de espera agotado (Timeout):** Si `Dio` supera el límite configurado (`connectionTimeout` o `receiveTimeout`), se informa *"El servidor tardó demasiado."*
 * **Errores del servidor (`4xx` / `5xx`):** Ante rutas inválidas o fallos remotos, se indica el código exacto recibido (por ejemplo, *"La API respondió con HTTP 404."*).
 * **Prevención de envíos duplicados:** `TasksViewModel` utiliza la bandera `isSaving` para deshabilitar los botones de guardado y eliminación mientras una petición está en curso.
+
+
+## Pruebas automatizadas (`flutter_test`)
+
+El directorio `test/` verifica el flujo esencial de TaskFlow sin depender de conexión a internet mediante `FakeTaskRepository`:
+
+* **Modelo (`test/task_model_test.dart`):** Valida el mapeo de `Task.fromJson` y los valores predeterminados en campos opcionales.
+* **ViewModel (`test/tasks_view_model_test.dart`):** Comprueba la transición a estado vacío cuando no existen registros y el manejo de `TaskFailure` cuando `getTasks` falla.
+* **Widgets (`test/task_widgets_test.dart`):** Verifica la validación de título obligatorio en `TaskFormScreen` y el renderizado del estado vacío en `TaskListScreen`.
