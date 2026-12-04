@@ -124,3 +124,11 @@ El directorio `test/` verifica el flujo esencial de TaskFlow sin depender de con
 TaskFlow utiliza `SharedPreferencesAsync` a través del servicio `UserPreferences` (`lib/core/user_preferences.dart`) para leer y guardar de forma asíncrona el nombre mostrado del usuario bajo la clave `user_name` desde `SettingsScreen` (`/settings`).
 
 * **Alcance y seguridad:** Este dato corresponde exclusivamente a una **preferencia local no sensible** para personalizar la interfaz en el dispositivo; **no representa una sesión autenticada** ni almacena credenciales, contraseñas o tokens de acceso.
+
+## Búsqueda, filtrado y accesibilidad
+
+TaskFlow incorpora búsqueda en tiempo real y filtrado local sin alterar la colección original del repositorio:
+
+* **Lista derivada (`TasksViewModel.visibleTasks`):** Filtra `tasks` por coincidencia insensible a mayúsculas en el título (`query`) y por estado pendiente (`onlyPending`), recalculando los resultados con `notifyListeners()` sin realizar nuevas peticiones HTTP.
+* **Controles con estado (`TaskSearchControls`):** Conserva el texto del `TextEditingController` durante las reconstrucciones de la interfaz e incluye el botón **Limpiar filtros** para restablecer la vista completa y mostrar el mensaje `No hay resultados para estos filtros.` cuando no hay coincidencias.
+* **Accesibilidad:** Todos los botones de solo ícono incluyen `tooltip`, los indicadores de estado combinan iconos distintos (`Icons.check_circle` y `Icons.radio_button_unchecked`) con etiquetas `semanticLabel`, y el diseño se adapta a tamaños de fuente grandes.
