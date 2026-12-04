@@ -118,3 +118,9 @@ El directorio `test/` verifica el flujo esencial de TaskFlow sin depender de con
 * **Modelo (`test/task_model_test.dart`):** Valida el mapeo de `Task.fromJson` y los valores predeterminados en campos opcionales.
 * **ViewModel (`test/tasks_view_model_test.dart`):** Comprueba la transición a estado vacío cuando no existen registros y el manejo de `TaskFailure` cuando `getTasks` falla.
 * **Widgets (`test/task_widgets_test.dart`):** Verifica la validación de título obligatorio en `TaskFormScreen` y el renderizado del estado vacío en `TaskListScreen`.
+
+## Persistencia de preferencias locales (`shared_preferences`)
+
+TaskFlow utiliza `SharedPreferencesAsync` a través del servicio `UserPreferences` (`lib/core/user_preferences.dart`) para leer y guardar de forma asíncrona el nombre mostrado del usuario bajo la clave `user_name` desde `SettingsScreen` (`/settings`).
+
+* **Alcance y seguridad:** Este dato corresponde exclusivamente a una **preferencia local no sensible** para personalizar la interfaz en el dispositivo; **no representa una sesión autenticada** ni almacena credenciales, contraseñas o tokens de acceso.
