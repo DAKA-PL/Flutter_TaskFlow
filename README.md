@@ -16,6 +16,69 @@ For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 
+# TaskFlow
+
+Aplicación móvil multiplataforma desarrollada en **Flutter** para la gestión académica y personal de actividades. Permite consultar, crear, editar, eliminar, buscar y filtrar tareas por título o estado, además de personalizar el nombre del usuario localmente.
+
+* **Problema:** Organizar actividades académicas semanales e identificar rápidamente cuáles faltan por entregar.
+* **Usuario objetivo:** Estudiantes universitarios que planifican entregas y tareas desde Android o Web.
+
+---
+
+## Requisitos
+
+* **Flutter SDK** (`>= 3.24.0`) y **Dart SDK** (`>= 3.5.0`)
+* **Android SDK** (API 34 recomendado) para compilar e instalar en dispositivos físicos o emuladores
+* Un teléfono Android con depuración USB activada (probado en **Infinix Note 30 Pro · Android 14**) o navegador Google Chrome
+
+---
+
+## Instalación y ejecución
+
+1. Clona el repositorio y accede a la carpeta del proyecto:
+   ```bash
+   git clone [https://github.com/DAKA-PL/Flutter_TaskFlow.git](https://github.com/DAKA-PL/Flutter_TaskFlow.git)
+   cd Flutter_TaskFlow/taskflow
+
+## Arquitectura
+
+TaskFlow separa la interfaz, el estado, el dominio y el acceso a datos siguiendo esta cadena:
+
+`View → ViewModel → Repository → TaskApiService → API`
+
+* **`lib/main.dart`**: Punto de entrada que configura `Provider` e inyecta `TasksViewModel`.
+* **`lib/app/taskflow_app.dart`**: Define el tema (`AppTheme`) y las rutas declarativas con `GoRouter` (`/` lista, `/new` formulario, `/task/:id` detalle y `/settings` configuración).
+* **`lib/core/`**: Contiene `task_failure.dart` (manejo de errores), `user_preferences.dart` y `settings_screen.dart` (preferencias locales con `SharedPreferencesAsync`).
+* **`lib/features/tasks/`**: Agrupa `domain/task.dart` (modelo), `data/task_api_service.dart` y `task_repository.dart` (conexión HTTP con `Dio`), y `presentation/` (`tasks_view_model.dart`, `task_list_screen.dart`, `task_search_controls.dart`, `task_detail_screen.dart` y `task_form_screen.dart`).
+
+## API y limitaciones
+
+* **URL base:** `https://jsonplaceholder.typicode.com`
+* **Endpoints:** `GET /todos?userId=3` (listar), `POST /todos` (crear), `PATCH /todos/:id` (actualizar) y `DELETE /todos/:id` (eliminar).
+* **Campos JSON:** `id` (`int`), `userId` (`int`), `title` (`String`) y `completed` (`bool`, mapeado a `isCompleted`), completando localmente `description` (`'Sin descripción (API)'`) y `priority` (`'Sin prioridad (API)'`).
+* **Cambios simulados:** JSONPlaceholder responde con éxito (`200`/`201`), pero **simula las operaciones de escritura (`POST`, `PATCH`, `DELETE`) sin guardar cambios permanentes en el servidor**. Al reiniciar la app o recargar desde la API, los datos vuelven a su estado original.
+
+## Pruebas
+
+Ejecuta desde la raíz del proyecto:
+
+flutter analyze
+flutter test
+
+## Capturas
+
+### Lista principal y filtros (`/`)
+![Lista principal de tareas](screenshots/lista.png)
+
+### Detalle de tarea (`/task/:id`)
+![Detalle de tarea](screenshots/detalle.png)
+
+### Formulario de creación (`/new`)
+![Formulario de nueva tarea](screenshots/formulario.png)
+
+### Manejo de errores de red
+![Manejo de errores y reintentar](screenshots/error.png)
+
 ## Alcance de TaskFlow
 
 Problema: necesito organizar actividades académicas y saber cuáles faltan.
@@ -132,3 +195,17 @@ TaskFlow incorpora búsqueda en tiempo real y filtrado local sin alterar la cole
 * **Lista derivada (`TasksViewModel.visibleTasks`):** Filtra `tasks` por coincidencia insensible a mayúsculas en el título (`query`) y por estado pendiente (`onlyPending`), recalculando los resultados con `notifyListeners()` sin realizar nuevas peticiones HTTP.
 * **Controles con estado (`TaskSearchControls`):** Conserva el texto del `TextEditingController` durante las reconstrucciones de la interfaz e incluye el botón **Limpiar filtros** para restablecer la vista completa y mostrar el mensaje `No hay resultados para estos filtros.` cuando no hay coincidencias.
 * **Accesibilidad:** Todos los botones de solo ícono incluyen `tooltip`, los indicadores de estado combinan iconos distintos (`Icons.check_circle` y `Icons.radio_button_unchecked`) con etiquetas `semanticLabel`, y el diseño se adapta a tamaños de fuente grandes.
+
+
+
+[X] La app inicia y consulta la API
+
+[X] Lista y detalle muestran la tarea correcta
+
+[X] Crear, editar y eliminar muestran éxito o error
+
+[X] Reintentar recupera una carga fallida
+
+[X] Filtros y preferencias funcionan
+
+[X] flutter analyze y flutter test terminan bien
